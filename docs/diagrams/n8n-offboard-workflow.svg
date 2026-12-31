@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" width="1120" height="620" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111"/>
+    </marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#555555"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="620" fill="#ffffff"/>
+  <rect x="12" y="12" width="1096" height="596" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="42" font-size="18" font-weight="700" fill="#111111">n8n Employee IT Offboarding (v1.0.0) — Monochrome Workflow &amp; Security Architecture</text>
+  <text x="32" y="61" font-size="11.5" fill="#444444">3 Active n8n Workflows • 5-System Atomic Revocation • Immutable SHA-256 Hash-Chained Audit Ledger • 127.0.0.1-Only Host Bindings</text>
+  <line x1="24" y1="72" x2="1096" y2="72" stroke="#cccccc" stroke-width="1"/>
+
+  <!-- WF-01 Lane -->
+  <rect x="28" y="88" width="1064" height="126" rx="6" fill="#fafafa" stroke="#222222" stroke-width="1.2"/>
+  <rect x="28" y="88" width="150" height="24" rx="4" fill="#111111"/>
+  <text x="38" y="104" font-size="11" font-weight="700" fill="#ffffff">WF-01 (offboard-wf-01)</text>
+  <text x="190" y="104" font-size="11" font-weight="600" fill="#222222">5-System Atomic Revocation — POST /webhook/it-offboard</text>
+
+  <rect x="44" y="126" width="152" height="66" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+  <text x="120" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">HRIS Webhook</text>
+  <text x="120" y="168" text-anchor="middle" font-size="9.5" fill="#444444">POST /it-offboard</text>
+  <text x="120" y="182" text-anchor="middle" font-size="9" fill="#666666">3 Profiles x 5 Depts</text>
+
+  <rect x="234" y="126" width="166" height="66" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+  <text x="317" y="152" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Validate Token</text>
+  <text x="317" y="168" text-anchor="middle" font-size="9.5" fill="#444444">Constant-Time XOR</text>
+  <text x="317" y="182" text-anchor="middle" font-size="9" fill="#666666">X-Offboard-Token</text>
+
+  <rect x="438" y="126" width="116" height="66" rx="6" fill="#f0f0f0" stroke="#111111" stroke-width="1.4"/>
+  <text x="496" y="154" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Authorized?</text>
+  <text x="496" y="172" text-anchor="middle" font-size="9.5" fill="#444444">False → HTTP 401</text>
+
+  <rect x="592" y="126" width="248" height="66" rx="6" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <text x="716" y="148" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">POST /api/v1/offboard</text>
+  <text x="716" y="165" text-anchor="middle" font-size="9.5" fill="#e5e5e5">SHA-256 Replay Guard + 5 Connectors:</text>
+  <text x="716" y="180" text-anchor="middle" font-size="9.5" fill="#cccccc">IdP • Slack • GitHub • Jira • VPN/MDM</text>
+
+  <rect x="878" y="126" width="196" height="66" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.4"/>
+  <text x="976" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">Respond JSON Result</text>
+  <text x="976" y="167" text-anchor="middle" font-size="9.5" fill="#444444">revoked_complete /</text>
+  <text x="976" y="181" text-anchor="middle" font-size="9.5" fill="#444444">partial_revoked + Ledger</text>
+
+  <line x1="196" y1="159" x2="232" y2="159" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="400" y1="159" x2="436" y2="159" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="554" y1="159" x2="590" y2="159" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="840" y1="159" x2="876" y2="159" stroke="#111111" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- WF-02 Lane -->
+  <rect x="28" y="228" width="522" height="122" rx="6" fill="#fafafa" stroke="#222222" stroke-width="1.2"/>
+  <rect x="28" y="228" width="150" height="24" rx="4" fill="#333333"/>
+  <text x="38" y="244" font-size="11" font-weight="700" fill="#ffffff">WF-02 (offboard-wf-02)</text>
+  <text x="188" y="244" font-size="10.5" font-weight="600" fill="#222222">Selective Retry — POST /webhook/it-offboard-retry</text>
+
+  <rect x="44" y="266" width="140" height="66" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <text x="114" y="293" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Retry Webhook</text>
+  <text x="114" y="309" text-anchor="middle" font-size="9.5" fill="#444444">Auth + run_id</text>
+
+  <rect x="214" y="266" width="166" height="66" rx="6" fill="#222222" stroke="#111111" stroke-width="1.3"/>
+  <text x="297" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">POST .../retry</text>
+  <text x="297" y="305" text-anchor="middle" font-size="9" fill="#e0e0e0">Skips 4/4 Revoked</text>
+  <text x="297" y="319" text-anchor="middle" font-size="9" fill="#cccccc">Retries Failed Only</text>
+
+  <rect x="408" y="266" width="128" height="66" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <text x="472" y="293" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Promote 5/5</text>
+  <text x="472" y="309" text-anchor="middle" font-size="9.5" fill="#444444">0 Duplicates</text>
+
+  <line x1="184" y1="299" x2="212" y2="299" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="380" y1="299" x2="406" y2="299" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- WF-03 Lane -->
+  <rect x="570" y="228" width="522" height="122" rx="6" fill="#fafafa" stroke="#222222" stroke-width="1.2"/>
+  <rect x="570" y="228" width="150" height="24" rx="4" fill="#333333"/>
+  <text x="580" y="244" font-size="11" font-weight="700" fill="#ffffff">WF-03 (offboard-wf-03)</text>
+  <text x="730" y="244" font-size="10.5" font-weight="600" fill="#222222">SLA Watchdog — Schedule (10m) + Webhook</text>
+
+  <rect x="586" y="266" width="136" height="66" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <text x="654" y="293" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">Probe /health</text>
+  <text x="654" y="309" text-anchor="middle" font-size="9.5" fill="#444444">503 / 200 Status</text>
+
+  <rect x="752" y="266" width="164" height="66" rx="6" fill="#222222" stroke="#111111" stroke-width="1.3"/>
+  <text x="834" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">GET /watchdog/scan</text>
+  <text x="834" y="305" text-anchor="middle" font-size="9" fill="#e0e0e0">Stalled Runs + Chain</text>
+  <text x="834" y="319" text-anchor="middle" font-size="9" fill="#cccccc">Sign X-Signature-256</text>
+
+  <rect x="944" y="266" width="134" height="66" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+  <text x="1011" y="293" text-anchor="middle" font-size="10.5" font-weight="700" fill="#111111">HMAC Alert Sink</text>
+  <text x="1011" y="309" text-anchor="middle" font-size="9.5" fill="#444444">Constant-Time</text>
+
+  <line x1="722" y1="299" x2="750" y2="299" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <line x1="916" y1="299" x2="942" y2="299" stroke="#111111" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <!-- Core Data & Observability Plane -->
+  <rect x="28" y="374" width="1064" height="214" rx="6" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 3"/>
+  <text x="44" y="396" font-size="12" font-weight="700" fill="#111111">Internal Docker Bridge Network (offboard_net) — Zero Wildcard Port Exposure</text>
+
+  <!-- FastAPI Hub -->
+  <rect x="44" y="414" width="320" height="154" rx="6" fill="#f5f5f5" stroke="#111111" stroke-width="1.4"/>
+  <text x="60" y="437" font-size="12" font-weight="700" fill="#111111">it-offboarding-hub (FastAPI, non-root)</text>
+  <text x="60" y="454" font-size="10" fill="#333333">Host: 127.0.0.1:8107 → Container :8107</text>
+  <text x="60" y="476" font-size="10" fill="#222222">• 5-System Atomic Revocation + Fault Injection</text>
+  <text x="60" y="494" font-size="10" fill="#222222">• SHA-256 Hash-Chain Verifier + Tamper Proof</text>
+  <text x="60" y="512" font-size="10" fill="#222222">• SOC 2 / ISO 27001 JSON &amp; CSV Export</text>
+  <text x="60" y="530" font-size="10" fill="#222222">• Web Control UI + Signed HMAC Alert Sink</text>
+  <text x="60" y="552" font-size="9.5" fill="#555555">UID 999 (appuser) • Zero Secret Leakage</text>
+
+  <!-- PostgreSQL 16 -->
+  <rect x="404" y="414" width="332" height="154" rx="6" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <text x="420" y="437" font-size="12" font-weight="700" fill="#ffffff">offboard-meta-pg (PostgreSQL 16)</text>
+  <text x="420" y="454" font-size="10" fill="#cccccc">Internal-Only :5432 (ZERO Host Ports)</text>
+  <text x="420" y="476" font-size="10" fill="#f0f0f0">• offboarding_runs (SHA-256 idempotency_key)</text>
+  <text x="420" y="494" font-size="10" fill="#f0f0f0">• revocation_steps (per-system evidence_id)</text>
+  <text x="420" y="512" font-size="10" fill="#f0f0f0">• audit_ledger (prev_hash | canonical_json)</text>
+  <text x="420" y="530" font-size="10" fill="#f0f0f0">• compliance_exports &amp; hmac_alerts</text>
+  <text x="420" y="552" font-size="9.5" fill="#bbbbbb">pg_advisory_xact_lock prevents chain forks</text>
+
+  <!-- Grafana -->
+  <rect x="776" y="414" width="300" height="154" rx="6" fill="#f5f5f5" stroke="#111111" stroke-width="1.4"/>
+  <text x="792" y="437" font-size="12" font-weight="700" fill="#111111">offboard-grafana (Grafana 13.0.2)</text>
+  <text x="792" y="454" font-size="10" fill="#333333">Host: 127.0.0.1:3009 → Container :3000</text>
+  <text x="792" y="476" font-size="10" fill="#222222">• Dashboard: offboard-overview (10 panels)</text>
+  <text x="792" y="494" font-size="10" fill="#222222">• Runs, 5-System Matrix &amp; Replay Counters</text>
+  <text x="792" y="512" font-size="10" fill="#222222">• SHA-256 Ledger Head &amp; Compliance KPIs</text>
+  <text x="792" y="530" font-size="10" fill="#222222">• Verified HMAC-SHA256 Alert Stream</text>
+  <text x="792" y="552" font-size="9.5" fill="#555555">Anonymous auth disabled • Admin protected</text>
+
+  <!-- Internal Arrows -->
+  <line x1="364" y1="491" x2="402" y2="491" stroke="#111111" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="776" y1="491" x2="738" y2="491" stroke="#555555" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-gray)"/>
+  <text x="757" y="482" text-anchor="middle" font-size="9" fill="#555555">SQL</text>
+</svg>
