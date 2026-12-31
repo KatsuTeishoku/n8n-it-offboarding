@@ -1,0 +1,162 @@
+{
+  "version": "1.0.0",
+  "idp_providers": [
+    "google_workspace",
+    "entra_id"
+  ],
+  "systems": [
+    "idp",
+    "slack",
+    "github",
+    "jira",
+    "vpn_mdm"
+  ],
+  "profiles": {
+    "immediate_termination": {
+      "label": "Immediate Termination (Involuntary / Security)",
+      "sla_minutes": 5,
+      "priority": "critical",
+      "idp_action": "suspend_immediate_revoke_oauth_transfer_drive",
+      "slack_action": "deactivate_and_expire_sessions_immediate",
+      "github_action": "remove_org_revoke_ssh_and_pats",
+      "jira_action": "reassign_open_issues_and_revoke_seat",
+      "vpn_mdm_action": "revoke_cert_and_remote_lock_wipe",
+      "mdm_command": "remote_lock_and_wipe",
+      "laptop_return_sla_hours": 24
+    },
+    "voluntary_resignation": {
+      "label": "Voluntary Resignation (Planned Exit)",
+      "sla_minutes": 15,
+      "priority": "high",
+      "idp_action": "suspend_account_revoke_tokens_transfer_drive",
+      "slack_action": "deactivate_user_and_expire_sessions",
+      "github_action": "remove_org_teams_revoke_ssh_and_pats",
+      "jira_action": "reassign_open_issues_to_manager_revoke_seat",
+      "vpn_mdm_action": "revoke_vpn_cert_queue_lock_and_return_kit",
+      "mdm_command": "remote_lock_and_return_label",
+      "laptop_return_sla_hours": 72
+    },
+    "contractor_expiry": {
+      "label": "Contractor Expiry (End of Engagement)",
+      "sla_minutes": 30,
+      "priority": "standard",
+      "idp_action": "suspend_external_identity_revoke_tokens_archive_drive",
+      "slack_action": "deactivate_guest_and_expire_sessions",
+      "github_action": "remove_collaborator_revoke_ssh_and_pats",
+      "jira_action": "reassign_open_issues_revoke_contractor_seat",
+      "vpn_mdm_action": "revoke_wireguard_cert_unenroll_byod_mdm",
+      "mdm_command": "unenroll_mdm_profile",
+      "laptop_return_sla_hours": 48
+    }
+  },
+  "departments": {
+    "engineering": {
+      "label": "Software Engineering",
+      "idp_groups": [
+        "eng-all",
+        "prod-readonly",
+        "sso-dev"
+      ],
+      "slack_channels": [
+        "#engineering",
+        "#backend",
+        "#incidents"
+      ],
+      "github_teams": [
+        "core-platform",
+        "services-write"
+      ],
+      "jira_projects": [
+        "ENG",
+        "PLAT"
+      ],
+      "vpn_profile": "wireguard-eng-prod",
+      "mdm_tier": "corp-macbook-pro-16"
+    },
+    "devops": {
+      "label": "DevOps & Site Reliability",
+      "idp_groups": [
+        "sre-all",
+        "aws-admin-sso",
+        "k8s-operators"
+      ],
+      "slack_channels": [
+        "#sre-oncall",
+        "#infra-ops",
+        "#security-alerts"
+      ],
+      "github_teams": [
+        "infra-admins",
+        "terraform-maintainers"
+      ],
+      "jira_projects": [
+        "OPS",
+        "SEC"
+      ],
+      "vpn_profile": "wireguard-bastion-sre",
+      "mdm_tier": "corp-thinkpad-x1-hardened"
+    },
+    "product": {
+      "label": "Product Management",
+      "idp_groups": [
+        "product-all",
+        "analytics-bi"
+      ],
+      "slack_channels": [
+        "#product",
+        "#roadmap",
+        "#releases"
+      ],
+      "github_teams": [
+        "product-docs-read"
+      ],
+      "jira_projects": [
+        "PROD",
+        "ROAD"
+      ],
+      "vpn_profile": "openvpn-corp-standard",
+      "mdm_tier": "corp-macbook-air-15"
+    },
+    "finance": {
+      "label": "Finance & Accounting",
+      "idp_groups": [
+        "finance-all",
+        "erp-approvers",
+        "payroll-sso"
+      ],
+      "slack_channels": [
+        "#finance-ops",
+        "#procurement"
+      ],
+      "github_teams": [
+        "finance-audit-read"
+      ],
+      "jira_projects": [
+        "FIN",
+        "AUDIT"
+      ],
+      "vpn_profile": "wireguard-finance-restricted",
+      "mdm_tier": "corp-latitude-encrypted"
+    },
+    "support": {
+      "label": "Customer Support & Success",
+      "idp_groups": [
+        "support-all",
+        "crm-agents"
+      ],
+      "slack_channels": [
+        "#support-tier2",
+        "#customer-escalations"
+      ],
+      "github_teams": [
+        "support-triage"
+      ],
+      "jira_projects": [
+        "SUP",
+        "BUG"
+      ],
+      "vpn_profile": "openvpn-support-standard",
+      "mdm_tier": "corp-ideapad-pro-14"
+    }
+  }
+}
