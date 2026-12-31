@@ -1,0 +1,22 @@
+[verify.sh] Running live verification for Project 17 (mode=standalone)...
+  [PASS] 01. Hub /health returns HTTP 200
+  [PASS] 02. Control UI / returns HTTP 200
+  [PASS] 03. Grafana /api/health returns ok
+  [PASS] 04. Grafana offboard-overview dashboard provisioned
+  [PASS] 05. PostgreSQL 16 (offboard-meta-pg) exposes zero host ports
+  [PASS] 06. Hub API rejects unauthenticated request (401)
+  [PASS] 07. n8n WF-01 rejects invalid X-Offboard-Token (401)
+  [PASS] 08. Input validation blocks path traversal employee_id (400)
+  [PASS] 09. WF-01 completes 5-system atomic revocation (revoked_complete, 5/5)
+  [PASS] 10. Idempotent replay guard blocks duplicate termination webhook
+  [PASS] 11. WF-01 supports Entra ID + voluntary_resignation profile (5/5)
+  [PASS] 12. Fault injection (github 503) yields partial_revoked (4/5 revoked, 1/5 failed)
+  [PASS] 13. WF-02 selective retry recovers github & skips 4/4 healthy systems
+  [PASS] 14. Compliance report JSON export includes 5 evidence records & valid chain proof
+  [PASS] 15. Compliance report CSV export returns header + 5 system rows
+  [PASS] 16. GET /api/v1/audit/verify confirms intact SHA-256 hash chain
+  [PASS] 17. Dry-run tamper proof detects mutation (seq 1) & DB chain stays intact
+  [PASS] 18. WF-03 SLA watchdog detects 503 outage & 200 recovery with HMAC alerts
+=========================================
+Verification Summary: 18 passed, 0 failed (total 18)
+=========================================
