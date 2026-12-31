@@ -1,0 +1,286 @@
+{
+  "id": null,
+  "uid": "offboard-overview",
+  "title": "n8n Employee IT Offboarding — Revocation & Audit Telemetry",
+  "tags": [
+    "n8n",
+    "offboarding",
+    "security",
+    "audit",
+    "soc2"
+  ],
+  "timezone": "Asia/Manila",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Total Offboarding Runs",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS value FROM offboarding_runs;",
+          "format": "table"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "5-System Revocations",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS value FROM revocation_steps WHERE status = 'revoked';",
+          "format": "table"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Replays Blocked",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COALESCE(SUM(replay_count), 0) AS value FROM offboarding_runs;",
+          "format": "table"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "SHA-256 Ledger Entries",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS value FROM audit_ledger;",
+          "format": "table"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Compliance Exports",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS value FROM compliance_exports;",
+          "format": "table"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Verified HMAC Alerts",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT COUNT(*) AS value FROM hmac_alerts WHERE verified = TRUE;",
+          "format": "table"
+        }
+      ],
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Offboardings by Department",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT department, COUNT(*) AS runs FROM offboarding_runs GROUP BY department ORDER BY runs DESC;",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "type": "barchart",
+      "title": "Revocations by System & Status",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 4
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT system_name, COUNT(*) FILTER (WHERE status='revoked') AS revoked, COUNT(*) FILTER (WHERE status='failed') AS failed FROM revocation_steps GROUP BY system_name ORDER BY system_name;",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Recent Offboarding Runs",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 14,
+        "x": 0,
+        "y": 12
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT run_id, employee_id, department, profile, idp_provider, status, systems_revoked, retry_count, replay_count, duration_ms FROM offboarding_runs ORDER BY id DESC LIMIT 15;",
+          "format": "table"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Recent SHA-256 Audit Ledger Head",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "offboard-meta-pg-ds"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 10,
+        "x": 14,
+        "y": 12
+      },
+      "targets": [
+        {
+          "rawSql": "SELECT seq_id, event_type, employee_id, system_name, LEFT(entry_hash, 16) AS hash_prefix FROM audit_ledger ORDER BY seq_id DESC LIMIT 15;",
+          "format": "table"
+        }
+      ]
+    }
+  ]
+}
