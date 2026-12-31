@@ -1,0 +1,13 @@
+[verify.ps1] Running PowerShell 7 live verification (Mode=standalone)...
+  [PASS] 01. Hub /health returns status=ok
+  [PASS] 02. Grafana /api/health returns database=ok
+  [PASS] 03. Hub API rejects missing X-Offboard-Token (401)
+  [PASS] 04. WF-01 completes 5-system atomic revocation (5/5)
+  [PASS] 05. Idempotent replay guard blocks duplicate webhook
+  [PASS] 06. Compliance JSON export returns 5 evidence rows & valid chain
+  [PASS] 07. SHA-256 hash-chained audit ledger verifies intact
+  [PASS] 08. Dry-run tamper proof detects simulated mutation at seq 1
+  [PASS] 09. WF-03 SLA watchdog scan returns healthy & valid chain
+=========================================
+PowerShell Verification: 9 passed, 0 failed (total 9)
+=========================================
