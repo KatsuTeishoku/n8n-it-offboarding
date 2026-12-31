@@ -1,0 +1,5 @@
+NAME                 CPU %     MEM USAGE / LIMIT     MEM %
+offboard-meta-pg     2.99%     44.58MiB / 15.63GiB   0.28%
+it-offboarding-hub   0.19%     34.37MiB / 15.63GiB   0.21%
+offboard-grafana     0.47%     224.7MiB / 15.63GiB   1.40%
+offboard-n8n         0.74%     666.7MiB / 15.63GiB   4.17%

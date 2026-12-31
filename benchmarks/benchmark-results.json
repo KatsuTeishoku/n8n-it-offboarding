@@ -1,0 +1,62 @@
+{
+  "project": "Project 17 - n8n Employee IT Offboarding",
+  "version": "1.0.0",
+  "timestamp_utc": "2026-12-21T17:10:58.211960+00:00",
+  "offboardings": {
+    "runs_completed": 20,
+    "runs_requested": 20,
+    "success_rate_pct": 100.0,
+    "total_system_revocations": 100,
+    "p50_ms": 51.43,
+    "p95_ms": 59.52,
+    "mean_ms": 51.73,
+    "throughput_runs_per_sec": 19.3
+  },
+  "replay_guard": {
+    "replays_tested": 10,
+    "replays_blocked": 10,
+    "duplicate_revocations": 0,
+    "p50_ms": 41.78,
+    "p95_ms": 47.14
+  },
+  "selective_retry": {
+    "connectors_tested": 5,
+    "retries_recovered": 5,
+    "healthy_systems_skipped_total": 20,
+    "duplicate_revocations": 0,
+    "p50_ms": 44.86,
+    "p95_ms": 50.54
+  },
+  "compliance_exports": {
+    "bundles_tested": 5,
+    "bundles_verified_json_and_csv": 5,
+    "p50_ms": 30.89,
+    "p95_ms": 33.2
+  },
+  "hash_chain_audit": {
+    "chain_valid": true,
+    "entries_verified": 164,
+    "verify_latency_ms": 10.16,
+    "dry_run_tamper_detected": true,
+    "dry_run_broken_seq_id": 1
+  },
+  "sla_watchdog": {
+    "outage_503_detect_ms": 54.83,
+    "recovery_200_detect_ms": 50.57
+  },
+  "totals": {
+    "verified_hmac_alerts": 40,
+    "total_db_runs": 29,
+    "total_db_revocations": 145
+  },
+  "ram_footprint_mib": {
+    "by_container": {
+      "offboard-meta-pg": 44.58,
+      "it-offboarding-hub": 34.37,
+      "offboard-grafana": 224.7,
+      "offboard-n8n": 666.7
+    },
+    "standalone_total_mib": 970.35,
+    "attach_total_mib": 303.65
+  }
+}
